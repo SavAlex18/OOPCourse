@@ -64,3 +64,30 @@ def test_product_setter_invalid_message(capsys):
     prod.price = -10
     captured = capsys.readouterr()
     assert "Цена не должна быть нулевая или отрицательная" in captured.out
+
+################ New tests
+def test_product_add_basic(first_product, second_product):
+    """Сложение двух товаров: цена — средневзвешенная по количеству."""
+    result = first_product + second_product
+    assert isinstance(result, Product)
+    assert result.name == "Gadget + LG TV"
+    assert result.description == "Сводка"
+    # (5*1 + 2*2) / (1+2) = 9/3 = 3.0
+    assert result.price == 3.0
+    assert result.quantity == 3
+
+def test_product_add_commutative(first_product, second_product):
+    """Порядок слагаемых не влияет на итоговую цену и количество."""
+    r1 = first_product + second_product
+    r2 = second_product + first_product
+    assert r1.price == r2.price
+    assert r1.quantity == r2.quantity
+
+def test_product_add_not_product_direct(first_product):
+    """__add__ с не-Product возвращает NotImplemented, а не Product."""
+    result = Product.__add__(first_product, 5)
+    assert result is NotImplemented
+
+def test_product_str(first_product):
+    """__str__ товара: имя, цена, остаток."""
+    assert str(first_product) == "Gadget 5 руб. Остаток 1 шт."

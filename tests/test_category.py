@@ -65,3 +65,13 @@ def test_add_product_edge_cases(first_category):
     lines = first_category.products.strip().split('\n')
     for line in lines:
         assert ', ' in line and ' руб. Остаток: ' in line and ' шт.' in line
+
+############## New tests
+def test_category_str(first_category):
+    """__str__ категории: имя и суммарное количество товаров."""
+    assert str(first_category) == "tv, количество продуктов: 1 шт."
+
+
+def test_category_str_two_products(second_category):
+    """Суммарное количество считается по quantity, а не по числу позиций."""
+    assert str(second_category) == "tv, количество продуктов: 3 шт."
