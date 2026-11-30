@@ -31,14 +31,3 @@ class Category:
         for product in self.__products:
             product_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return product_str
-
-
-if __name__ == "__main__":
-    prod1 = Product("Gadget", "Good Gadget", 5, 1)
-    prod2 = Product("LG TV", "LG TV 23'", 2, 2)
-    cat1 = Category("tv", "tv", [prod1])
-    cat2 = Category("GG", "GGGGGGGGGGG", [prod2])
-    cat1_2 = Category("GG", "GGGGGGGGGGG", [prod2, prod1])
-    print(cat1)
-    print(cat2)
-    print(cat1_2)

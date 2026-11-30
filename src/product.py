@@ -50,8 +50,3 @@ class Product:
         price = prod_new.get("price", None)
         quantity = prod_new.get("quantity", None)
         return Product(name, description, price, quantity)
-
-
-if __name__ == "__main__":
-    pr1 = Product("Gadget", "new Good Gadget", 500, "33")
-    print(pr1)
