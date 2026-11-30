@@ -17,7 +17,7 @@ class Category:
         Category.product_count += len(products)
 
     def __str__(self):
-        """ По каждой категории возвращаем общее количество продуктов непонятно в задаче написано"""
+        """По каждой категории возвращаем общее количество продуктов непонятно в задаче написано"""
         return f"{self.name}, количество продуктов: {sum(product.quantity for product in (self.__products))} шт."
 
     def add_product(self, products: Product):
@@ -32,6 +32,7 @@ class Category:
             product_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return product_str
 
+
 if __name__ == "__main__":
     prod1 = Product("Gadget", "Good Gadget", 5, 1)
     prod2 = Product("LG TV", "LG TV 23'", 2, 2)
@@ -41,5 +42,3 @@ if __name__ == "__main__":
     print(cat1)
     print(cat2)
     print(cat1_2)
-
-

@@ -1,5 +1,4 @@
 from src.category import Category
-from src.product import Product
 
 
 def test_category(first_category):
@@ -62,11 +61,12 @@ def test_add_product_edge_cases(first_category):
     assert first_category.products == "Gadget, 5 руб. Остаток: 1 шт.\n"
 
     # Проверка типов — все элементы в строке соответствуют шаблону
-    lines = first_category.products.strip().split('\n')
+    lines = first_category.products.strip().split("\n")
     for line in lines:
-        assert ', ' in line and ' руб. Остаток: ' in line and ' шт.' in line
+        assert ", " in line and " руб. Остаток: " in line and " шт." in line
 
-############## New tests
+
+# New tests
 def test_category_str(first_category):
     """__str__ категории: имя и суммарное количество товаров."""
     assert str(first_category) == "tv, количество продуктов: 1 шт."

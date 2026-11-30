@@ -20,15 +20,14 @@ class Product:
             более сложной реализации, и, как следствие, более сложному коду, а чем сложнее код, тем больше
             вероятность ошибок
         """
-        if not(isinstance(other, Product)):
+        if not (isinstance(other, Product)):
             return NotImplemented
         total_quantity = self.quantity + other.quantity
         total_cost = self.price * self.quantity + other.price * other.quantity
         avg_price = total_cost / total_quantity if total_quantity else 0.0
-        return Product(  name=f"{self.name} + {other.name}", description="Сводка", price=avg_price,
-                         quantity=total_quantity
-                    )
-
+        return Product(
+            name=f"{self.name} + {other.name}", description="Сводка", price=avg_price, quantity=total_quantity
+        )
 
     @property
     def price(self):
