@@ -5,20 +5,39 @@ class Product:
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity) -> None:
+        """Инициализация объекта"""
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
 
     def __str__(self):
-        return f"{self.name} {self.price} руб. Остаток {self.quantity}"
+        return f"{self.name} {self.price} руб. Остаток {self.quantity} шт."
+
+    def __add__(self, other):
+        """Реализация сложения товаров. Т.е., количество * цену для всез товаров
+        На мой взгляд, сама постановка задачи неправильная, что приводит к
+            более сложной реализации, и, как следствие, более сложному коду, а чем сложнее код, тем больше
+            вероятность ошибок
+        """
+        if not(isinstance(other, Product)):
+            return NotImplemented
+        total_quantity = self.quantity + other.quantity
+        total_cost = self.price * self.quantity + other.price * other.quantity
+        avg_price = total_cost / total_quantity if total_quantity else 0.0
+        return Product(  name=f"{self.name} + {other.name}", description="Сводка", price=avg_price,
+                         quantity=total_quantity
+                    )
+
 
     @property
     def price(self):
+        """Геттер для price"""
         return self.__price
 
     @price.setter
     def price(self, value):
+        """Сеттер для price, если цена==0 или меньше, то значение игнорируется"""
         if value <= 0:
             print("Цена не должна быть нулевая или отрицательная")
             return
@@ -26,6 +45,7 @@ class Product:
 
     @classmethod
     def new_product(cls, prod_new: dict) -> "Product":
+        """Метод класса дял добавления продукта"""
         name = prod_new.get("name", None)
         description = prod_new.get("description", None)
         price = prod_new.get("price", None)
