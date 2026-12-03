@@ -15,17 +15,20 @@ class Product:
         return f"{self.name} {self.price} руб. Остаток {self.quantity} шт."
 
     def __add__(self, other):
-        """Реализация сложения товаров. Т.е., количество * цену для всез товаров
+        """Реализация сложения товаров. Т.е., количество * цену для всех товаров
         На мой взгляд, сама постановка задачи неправильная, что приводит к
             более сложной реализации, и, как следствие, более сложному коду, а чем сложнее код, тем больше
             вероятность ошибок
+        Для задания 16.1 поправлено - складываем только одинаковые классы, если классы не совпадают, ошибка
         """
-        if not (isinstance(other, Product)):
-            return NotImplemented
+        # if not (isinstance(other, Product)):
+        #     return NotImplemented
+        if type(self) is not type(other):
+            raise TypeError
         total_quantity = self.quantity + other.quantity
         total_cost = self.price * self.quantity + other.price * other.quantity
         avg_price = total_cost / total_quantity if total_quantity else 0.0
-        return Product(
+        return self.__class__(
             name=f"{self.name} + {other.name}", description="Сводка", price=avg_price, quantity=total_quantity
         )
 

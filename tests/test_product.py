@@ -1,3 +1,5 @@
+import pytest
+
 from src.product import Product
 
 
@@ -87,9 +89,9 @@ def test_product_add_commutative(first_product, second_product):
 
 
 def test_product_add_not_product_direct(first_product):
-    """__add__ с не-Product возвращает NotImplemented, а не Product."""
-    result = Product.__add__(first_product, 5)
-    assert result is NotImplemented
+    """__add__ с не-Product возвращает TypeError, а не Product."""
+    with pytest.raises(TypeError):
+        Product.__add__(first_product, 5)
 
 
 def test_product_str(first_product):

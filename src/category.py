@@ -20,9 +20,10 @@ class Category:
         """По каждой категории возвращаем общее количество продуктов непонятно в задаче написано"""
         return f"{self.name}, количество продуктов: {sum(product.quantity for product in (self.__products))} шт."
 
-    def add_product(self, products: Product):
-        if isinstance(products, Product):
-            self.__products.append(products)
+    def add_product(self, product):
+        """Изменим метод, чтобы можно было добавить только продукт или его наследников"""
+        if isinstance(product, Product):
+            self.__products.append(product)
             Category.product_count += 1
 
     @property
