@@ -11,7 +11,3 @@ class LawnGrass(Product):
         self.country = country
         self.germination_period = germination_period
         self.color = color
-
-
-if __name__ == "__main__":
-    gr = LawnGrass("Alp grass", "Alp grass", 15, "8", "Austria", 5, "green")

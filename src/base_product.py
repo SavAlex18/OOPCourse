@@ -2,14 +2,14 @@ from abc import ABC, abstractmethod
 
 
 class BaseProduct(ABC):
-
+    """ Абстрактный класс """
     @abstractmethod
     def __init__(self, name, description, price, quantity):
         pass
 
 
 class ProductMixinLog:
-
+    """Класс Миксин, сделаем здесь"""
     ID = 1
 
     def __init__(self):
