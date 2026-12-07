@@ -1,5 +1,5 @@
 from src.product import Product
-
+from src.base_product import BaseProduct, ProductMixinLog
 
 class Smartphone(Product):
     """Класс Smartphone имеет родителя - Product"""
@@ -23,3 +23,7 @@ class Smartphone(Product):
         self.model = model
         self.memory = memory
         self.color = color
+
+if __name__ == "__main__":
+    ss = Smartphone("Samsung Note", "Note", 50, 2, 11, "NNN", 128, "red")
+    # print(Smartphone.__mro__)

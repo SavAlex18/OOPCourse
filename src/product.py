@@ -1,4 +1,7 @@
-class Product:
+from src.base_product import BaseProduct, ProductMixinLog
+
+
+class Product(ProductMixinLog, BaseProduct):
     name: str
     description: str
     price: float
@@ -10,6 +13,7 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self):
         return f"{self.name} {self.price} руб. Остаток {self.quantity} шт."
@@ -53,3 +57,8 @@ class Product:
         price = prod_new.get("price", None)
         quantity = prod_new.get("quantity", None)
         return Product(name, description, price, quantity)
+
+
+if __name__ == '__main__':
+    pr1 = Product("Gadget", "Good Gadget", 5, 1)
+    print(pr1.description)
