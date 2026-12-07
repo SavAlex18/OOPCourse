@@ -59,6 +59,6 @@ class Product(ProductMixinLog, BaseProduct):
         return Product(name, description, price, quantity)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     pr1 = Product("Gadget", "Good Gadget", 5, 1)
     print(pr1.description)
