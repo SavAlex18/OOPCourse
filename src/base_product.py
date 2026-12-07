@@ -14,7 +14,7 @@ class ProductMixinLog:
     def __init__(self):
         self.id = self.ID
         ProductMixinLog.ID = ProductMixinLog.ID + 1
-        self.product_log()
+        print(repr(self))
 
-    def product_log(self):
-        print(f'{self.__class__.__name__}, {self.description}, {self.price}, {self.quantity}')
+    def __repr__(self):
+        return f'{self.__class__.__name__}, {self.description}, {self.price}, {self.quantity}'
