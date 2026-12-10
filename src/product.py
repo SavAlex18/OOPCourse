@@ -8,11 +8,16 @@ class Product(ProductMixinLog, BaseProduct):
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity) -> None:
-        """Инициализация объекта"""
+        """Инициализация объекта
+            20261210 Добавлен raise ValueError('Товар с нулевым количеством не может быть добавлен')
+        """
         self.name = name
         self.description = description
         self.__price = price
-        self.quantity = quantity
+        if quantity != 0:
+            self.quantity = quantity
+        else:
+            raise ValueError('Товар с нулевым количеством не может быть добавлен')
         super().__init__()
 
     def __str__(self):
@@ -57,3 +62,7 @@ class Product(ProductMixinLog, BaseProduct):
         price = prod_new.get("price", None)
         quantity = prod_new.get("quantity", None)
         return Product(name, description, price, quantity)
+
+if __name__ == '__main__':
+    Product("Gadget", "Good Gadget", 5, 5)
+    Product("Gadget", "Good Gadget", 5, 0)
