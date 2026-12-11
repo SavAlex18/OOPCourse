@@ -82,12 +82,12 @@ def test_category_average():
     pr1 = Product("LG TV", "LG TV 23'", 2, 2)
     pr2 = Product("Gadget", "Good Gadget", 5, 1)
     cat1 = Category("Difference", "Some Gadgets'", [pr1, pr2])
-    assert cat1.calc_average_price() == 4.5
+    assert cat1.middle_price() == 4.5
 
 def test_category_average_without_products(second_category):
     """Тест на среднюю стоимость товаров без товаров"""
     cat2 = Category("Difference", "Some Gadgets'", [])
-    assert cat2.calc_average_price() == 0
+    assert cat2.middle_price() == 0
 
 
 def test_products_list_returns_assigned_products():
