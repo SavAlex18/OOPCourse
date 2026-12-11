@@ -44,8 +44,14 @@ class Category:
 
 
     def calc_average_price(self):
-        """новый метод, который подсчитывает средний ценник всех товаров."""
-        return sum(product.price * product.quantity for product in self.products_list) / len(self.products_list) if len(self.products_list) > 0 else 0
+        """новый метод, который подсчитывает средний ценник всех товаров.
+            через try/except не лучше, на мой взгляд.
+        """
+        try:
+            average_price = sum(product.price * product.quantity for product in self.products_list) / len(self.products_list)
+        except ZeroDivisionError:
+            average_price = 0
+        return average_price    #sum(product.price * product.quantity for product in self.products_list) / len(self.products_list) if len(self.products_list) > 0 else 0
 
 
 if __name__ == '__main__':
