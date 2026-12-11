@@ -62,8 +62,3 @@ class Product(ProductMixinLog, BaseProduct):
         price = prod_new.get("price", None)
         quantity = prod_new.get("quantity", None)
         return Product(name, description, price, quantity)
-
-
-if __name__ == "__main__":
-    Product("Gadget", "Good Gadget", 5, 5)
-    Product("Gadget", "Good Gadget", 5, 0)

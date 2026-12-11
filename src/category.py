@@ -51,10 +51,3 @@ class Category:
         except ZeroDivisionError:
             average_price = 0
         return average_price
-
-
-if __name__ == "__main__":
-    pr1 = Product("LG TV", "LG TV 23'", 2, 2)
-    pr2 = Product("Gadget", "Good Gadget", 5, 1)
-    cat1 = Category("Difference", "Some Gadgets'", [pr1, pr2])
-    print(cat1.middle_price())
