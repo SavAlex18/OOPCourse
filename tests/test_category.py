@@ -77,12 +77,14 @@ def test_category_str_two_products(second_category):
     """Суммарное количество считается по quantity, а не по числу позиций."""
     assert str(second_category) == "tv, количество продуктов: 3 шт."
 
+
 def test_category_average():
     """Тест на получение средней стоимости товаров"""
     pr1 = Product("LG TV", "LG TV 23'", 2, 2)
     pr2 = Product("Gadget", "Good Gadget", 5, 1)
     cat1 = Category("Difference", "Some Gadgets'", [pr1, pr2])
     assert cat1.middle_price() == 4.5
+
 
 def test_category_average_without_products(second_category):
     """Тест на среднюю стоимость товаров без товаров"""
@@ -102,4 +104,3 @@ def test_products_list_returns_empty_products():
     """Тест на новый геттер без продуктов"""
     cat = Category("Выпечка", "...", [])
     assert cat.products_list == []
-

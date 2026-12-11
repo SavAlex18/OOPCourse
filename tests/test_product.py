@@ -103,4 +103,4 @@ def test_product_zero_quantity():
     # prod = Product("Test", "Desc", 100, 0)
     with pytest.raises(ValueError) as e:
         Product("Test", "Desc", 100, 0)
-        assert e == 'Товар с нулевым количеством не может быть добавлен'
+        assert e == "Товар с нулевым количеством не может быть добавлен"
