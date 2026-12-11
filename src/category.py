@@ -1,4 +1,3 @@
-from product import Product
 from src.product import Product
 
 

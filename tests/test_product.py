@@ -97,3 +97,10 @@ def test_product_add_not_product_direct(first_product):
 def test_product_str(first_product):
     """__str__ товара: имя, цена, остаток."""
     assert str(first_product) == "Gadget 5 руб. Остаток 1 шт."
+
+
+def test_product_zero_quantity():
+    # prod = Product("Test", "Desc", 100, 0)
+    with pytest.raises(ValueError) as e:
+        Product("Test", "Desc", 100, 0)
+        assert e == 'Товар с нулевым количеством не может быть добавлен'
