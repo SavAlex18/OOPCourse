@@ -32,3 +32,22 @@ class Category:
         for product in self.__products:
             product_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return product_str
+
+    @property
+    def products_list(self):
+        """Добавил возврат списка продуктов из категории
+        иначе никак не получалось у меня
+        """
+        return self.__products
+
+    def middle_price(self):
+        """новый метод, который подсчитывает средний ценник всех товаров.
+        через try/except не лучше, на мой взгляд.
+        """
+        try:
+            average_price = sum(product.price * product.quantity for product in self.products_list) / len(
+                self.products_list
+            )
+        except ZeroDivisionError:
+            average_price = 0
+        return average_price
